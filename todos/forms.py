@@ -1,0 +1,12 @@
+from django import forms
+from .models import Todo
+
+
+class TodoForm(forms.ModelForm):
+    class Meta:
+        model = Todo
+        fields = ["title", "description"]
+        widgets = {
+            "title": forms.TextInput(attrs={"placeholder": "What needs to be done?", "autofocus": True}),
+            "description": forms.Textarea(attrs={"rows": 2, "placeholder": "Details (optional)"}),
+        }
